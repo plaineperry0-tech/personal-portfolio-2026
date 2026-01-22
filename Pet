@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import { Search, Heart, MapPin, Calendar, Users, Star, Filter, X, Menu, ChevronRight } from 'lucide-react';
+
+const App = () => {
+  const [selectedBreed, setSelectedBreed] = useState(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const [favorites, setFavorites] = useState(new Set());
+
+  const toggleFavorite = (id) => {
+    const newFavorites = new Set(favorites);
+    if (newFavorites.has(id)) {
+      newFavorites.delete(id);
+    } else {
+      newFavorites.add(id);
+    }
+    setFavorites(newFavorites);
+  };
+
+  const dogBreeds = [
+    {
+      id: 1,
+      name: "Azawakh",
+      origin: "West Africa",
+      age: "2 years",
+      gender: "Male",
+      description: "Elegant and athletic sighthound with a regal presence. Known for their loyalty and protective nature.",
+      image: "https://placehold.co/400x300/8B5CF6/FFFFFF?text=Azawakh",
+      traits: ["Loyal", "Athletic", "Protective"],
+      price: "$1,200"
+    },
+    {
+      id: 2,
+      name: "Thai Ridgeback",
+      origin: "Thailand",
+      age: "1 year",
+      gender: "Female",
+      description: "Distinctive ridge of hair along the back. Intelligent and independent with strong guarding instincts.",
+      image: "https://placehold.co/400x300/EC4899/FFFFFF?text=Thai+Ridgeback",
+      traits: ["Intelligent", "Independent", "Guardian"],
+      price: "$1,500"
+    },
+    {
+      id: 3,
+      name: "Peruvian Inca Orchid",
+      origin: "Peru",
+      age: "8 months",
+      gender: "Male",
+      description: "Ancient hairless breed with elegant appearance. Affectionate with family but reserved with strangers.",
+      image: "https://placehold.co/400x300/06B6D4/FFFFFF?text=Peruvian+Inca+Orchid",
+      traits: ["Affectionate", "Elegant", "Reserved"],
+      price: "$1,800"
+    },
+    {
+      id: 4,
+      name: "Norwegian Lundehund",
+      origin: "Norway",
+      age: "3 years",
+      gender: "Female",
+      description: "Unique six-toed feet and extraordinary flexibility. Originally bred for hunting puffins on cliffs.",
+      image: "https://placehold.co/400x300/10B981/FFFFFF?text=Norwegian+Lundehund",
+      traits: ["Flexible", "Unique", "Adaptable"],
+      price: "$2,200"
+    },
+    {
+      id: 5,
+      name: "Canaan Dog",
+      origin: "Israel",
+      age: "1.5 years",
+      gender: "Male",
+      description: "Ancient pariah dog with natural survival instincts. Alert, intelligent, and devoted to their family.",
+      image: "https://placehold.co/400x300/F59E0B/FFFFFF?text=Canaan+Dog",
+      traits: ["Alert", "Intelligent", "Devoted"],
+      price: "$1,400"
+    },
+    {
+      id: 6,
+      name: "Xoloitzcuintli",
+      origin: "Mexico",
+      age: "6 months",
+      gender: "Female",
+      description: "Ancient hairless breed with spiritual significance. Calm, tranquil, and deeply loyal to their owners.",
+      image: "https://placehold.co/400x300/EF4444/FFFFFF?text=Xoloitzcuintli",
+      traits: ["Calm", "Loyal", "Spiritual"],
+      price: "$1,600"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50">
+      {/* Header */}
+      <header className="bg-white shadow-lg sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
+                <Heart className="w-6 h-6 text-white" />
+              </div>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                ExoticPaws
+              </h1>
+            </div>
+            
+            <nav className="hidden md:flex space-x-8">
+              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Home</a>
+              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Breeds</a>
+              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">About</a>
+              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Contact</a>
+            </nav>
+            
+            <button className="md:hidden p-2">
+              <Menu className="w-6 h-6 text-gray-700" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+            Discover Your
+            <span className="block bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Perfect Exotic Companion
+            </span>
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            Find rare and unique dog breeds that will bring joy, loyalty, and adventure to your life. 
+            Each breed has its own special story and characteristics.
+          </p>
+          
+          <div className="relative max-w-2xl mx-auto">
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              placeholder="Search exotic breeds..."
+              className="w-full pl-12 pr-4 py-4 text-lg border border-gray-300 rounded-full focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Filters */}
+      <section className="px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center space-x-2">
+              <Filter className="w-5 h-5 text-purple-600" />
+              <span className="font-medium text-gray-700">Filter Breeds</span>
+            </div>
+            
+            <div className="flex flex-wrap gap-3">
+              <button className="px-4 py-2 bg-white border border-purple-200 text-purple-700 rounded-full hover:bg-purple-50 transition-colors">
+                All Breeds
+              </button>
+              <button className="px-4 py-2 bg-white border border-purple-200 text-purple-700 rounded-full hover:bg-purple-50 transition-colors">
+                Puppies
+              </button>
+              <button className="px-4 py-2 bg-white border border-purple-200 text-purple-700 rounded-full hover:bg-purple-50 transition-colors">
+                Adult Dogs
+              </button>
+              <button className="px-4 py-2 bg-white border border-purple-200 text-purple-700 rounded-full hover:bg-purple-50 transition-colors">
+                By Origin
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dog Breeds Grid */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {dogBreeds.map((breed) => (
+              <div 
+                key={breed.id} 
+                className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+              >
+                <div className="relative">
+                  <img 
+                    src={breed.image} 
+                    alt={breed.name}
+                    className="w-full h-64 object-cover"
+                  />
+                  <button
+                    onClick={() => toggleFavorite(breed.id)}
+                    className={`absolute top-4 right-4 p-2 rounded-full backdrop-blur-sm ${
+                      favorites.has(breed.id) 
+                        ? 'bg-red-500 text-white' 
+                        : 'bg-white/80 text-gray-700 hover:bg-red-500 hover:text-white'
+                    } transition-colors`}
+                  >
+                    <Heart className={`w-5 h-5 ${favorites.has(breed.id) ? 'fill-current' : ''}`} />
+                  </button>
+                  <div className="absolute bottom-4 left-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm font-medium">
+                    {breed.price}
+                  </div>
+                </div>
+                
+                <div className="p-6">
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="text-2xl font-bold text-gray-900">{breed.name}</h3>
+                    <div className="flex items-center space-x-1 text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-4 text-gray-600 mb-4">
+                    <div className="flex items-center space-x-1">
+                      <MapPin className="w-4 h-4" />
+                      <span className="text-sm">{breed.origin}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Calendar className="w-4 h-4" />
+                      <span className="text-sm">{breed.age}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Users className="w-4 h-4" />
+                      <span className="text-sm">{breed.gender}</span>
+                    </div>
+                  </div>
+                  
+                  <p className="text-gray-600 mb-4 line-clamp-3">{breed.description}</p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {breed.traits.map((trait, index) => (
+                      <span 
+                        key={index}
+                        className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium"
+                      >
+                        {trait}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  <button 
+                    onClick={() => setSelectedBreed(breed)}
+                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 flex items-center justify-center space-x-2"
+                  >
+                    <span>Learn More</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modal for Breed Details */}
+      {selectedBreed && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="relative">
+              <img 
+                src={selectedBreed.image} 
+                alt={selectedBreed.name}
+                className="w-full h-64 object-cover"
+              />
+              <button
+                onClick={() => setSelectedBreed(null)}
+                className="absolute top-4 right-4 p-2 bg-white/80 rounded-full backdrop-blur-sm hover:bg-white transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            <div className="p-6">
+              <div className="flex justify-between items-start mb-4">
+                <h2 className="text-3xl font-bold text-gray-900">{selectedBreed.name}</h2>
+                <div className="text-2xl font-bold text-purple-600">{selectedBreed.price}</div>
+              </div>
+              
+              <div className="flex items-center space-x-6 text-gray-600 mb-6">
+                <div className="flex items-center space-x-2">
+                  <MapPin className="w-5 h-5" />
+                  <span>{selectedBreed.origin}</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Calendar className="w-5 h-5" />
+                  <span>{selectedBreed.age}</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Users className="w-5 h-5" />
+                  <span>{selectedBreed.gender}</span>
+                </div>
+              </div>
+              
+              <p className="text-gray-700 mb-6 text-lg leading-relaxed">
+                {selectedBreed.description}
+              </p>
+              
+              <div className="mb-8">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3">Key Traits</h3>
+                <div className="flex flex-wrap gap-2">
+                  {selectedBreed.traits.map((trait, index) => (
+                    <span 
+                      key={index}
+                      className="px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-full font-medium"
+                    >
+                      {trait}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="bg-gray-50 p-4 rounded-xl">
+                  <h4 className="font-semibold text-gray-900 mb-2">Care Requirements</h4>
+                  <ul className="text-gray-600 space-y-1">
+                    <li>• Daily exercise: 1-2 hours</li>
+                    <li>• Grooming: Weekly brushing</li>
+                    <li>• Training: Consistent positive reinforcement</li>
+                    <li>• Diet: High-quality protein-rich food</li>
+                  </ul>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-xl">
+                  <h4 className="font-semibold text-gray-900 mb-2">Ideal Home</h4>
+                  <ul className="text-gray-600 space-y-1">
+                    <li>• Active lifestyle preferred</li>
+                    <li>• Secure fenced yard</li>
+                    <li>• Experience with dogs recommended</li>
+                    <li>• Patient and consistent owner</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div className="flex space-x-4">
+                <button 
+                  onClick={() => toggleFavorite(selectedBreed.id)}
+                  className={`flex-1 py-3 px-6 rounded-xl font-semibold transition-colors ${
+                    favorites.has(selectedBreed.id)
+                      ? 'bg-red-500 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  {favorites.has(selectedBreed.id) ? 'Added to Favorites' : 'Add to Favorites'}
+                </button>
+                <button className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300">
+                  Start Adoption Process
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
+                  <Heart className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-xl font-bold">ExoticPaws</h3>
+              </div>
+              <p className="text-gray-400">
+                Connecting rare dog breeds with loving forever homes since 2020.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Breeds</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Adoption Process</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Care Guides</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Contact</h4>
+              <address className="text-gray-400 not-italic">
+                <p>123 Exotic Lane</p>
+                <p>New York, NY 10001</p>
+                <p className="mt-2">info@exoticpaws.com</p>
+                <p>(555) 123-4567</p>
+              </address>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2026 ExoticPaws. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
